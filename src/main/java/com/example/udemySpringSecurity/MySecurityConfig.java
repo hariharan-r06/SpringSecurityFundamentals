@@ -20,7 +20,7 @@ public class MySecurityConfig {
         InMemoryUserDetailsManager userDetailsService = new InMemoryUserDetailsManager();
         UserDetails user =  User.withUsername("tom").password(bCryptPasswordEncoder().encode("cruise")).authorities("read").build();
         userDetailsService.createUser(user);
-        return null;
+        return userDetailsService;
     }
 
     @Bean
